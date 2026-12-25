@@ -15,6 +15,37 @@
   color-scheme: light;
 }
 
+/* Neutralize Pico's blue-tinted slate surfaces & secondary tone without duplicating light/dark blocks */
+:root:is([data-theme], :not([data-theme])) {
+  --pico-background-color: light-dark(#ffffff, #111213);
+  --pico-color: light-dark(#333638, #cbced2);
+  --pico-muted-color: light-dark(#63676c, #8e9399);
+  --pico-muted-border-color: light-dark(#e3e5e8, #27292c);
+  --pico-h1-color: light-dark(#1d1f21, #f2f4f5);
+  --pico-h2-color: light-dark(#2a2d30, #e2e5e8);
+  --pico-h3-color: light-dark(#383b3f, #cbced2);
+  --pico-secondary: light-dark(#565a60, #989da3);
+  --pico-secondary-background: light-dark(#52565c, #52565c);
+  --pico-secondary-hover: light-dark(#3f4348, #b6bac0);
+  --pico-secondary-hover-background: light-dark(#44484d, #62666d);
+  --pico-secondary-underline: light-dark(rgba(86, 90, 96, 0.45), rgba(152, 157, 163, 0.45));
+  --pico-secondary-focus: light-dark(rgba(86, 90, 96, 0.25), rgba(152, 157, 163, 0.25));
+  --pico-card-background-color: light-dark(#ffffff, #17181a);
+  --pico-card-border-color: light-dark(#e3e5e8, #27292c);
+  --pico-card-sectioning-background-color: light-dark(#f8f9fa, #1d1f22);
+  --pico-code-background-color: light-dark(#f3f4f5, #1e2022);
+  --pico-code-color: light-dark(#5a5e64, #9ca1a8);
+  --pico-dropdown-background-color: light-dark(#ffffff, #17181a);
+  --pico-dropdown-border-color: light-dark(#e3e5e8, #27292c);
+  --pico-dropdown-hover-background-color: light-dark(#f2f3f5, #232528);
+  --pico-form-element-background-color: light-dark(#fafbfc, #1b1c1f);
+  --pico-form-element-border-color: light-dark(#d5d8dc, #2d3034);
+  --pico-form-element-active-background-color: light-dark(#ffffff, #1e2022);
+  --pico-table-row-stripped-background-color: light-dark(rgba(0, 0, 0, 0.025), rgba(255, 255, 255, 0.025));
+  --pico-modal-overlay-background-color: light-dark(rgba(235, 237, 239, 0.78), rgba(8, 9, 10, 0.78));
+  --pico-mark-background-color: light-dark(#e6f4ee, #0d3a2a);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
