@@ -1,6 +1,5 @@
 /*
- * Team Navishka — Minimal layout and interaction layer over local Pico.css.
- * Colors, surfaces, typography, forms, tables, and dialogs come from Pico CSS tokens.
+ * Team Navishka — Minimal layout and theme overrides over local Pico.css.
  */
 
 :root {
@@ -15,7 +14,7 @@
   color-scheme: light;
 }
 
-/* Neutralize Pico's blue-tinted slate surfaces & secondary tone without duplicating light/dark blocks */
+/* Neutral non-blue surfaces + 3rd warm amber accent using Pico CSS tokens */
 :root:is([data-theme], :not([data-theme])) {
   --pico-background-color: light-dark(#ffffff, #111213);
   --pico-color: light-dark(#333638, #cbced2);
@@ -38,12 +37,10 @@
   --pico-dropdown-background-color: light-dark(#ffffff, #17181a);
   --pico-dropdown-border-color: light-dark(#e3e5e8, #27292c);
   --pico-dropdown-hover-background-color: light-dark(#f2f3f5, #232528);
-  --pico-form-element-background-color: light-dark(#fafbfc, #1b1c1f);
-  --pico-form-element-border-color: light-dark(#d5d8dc, #2d3034);
-  --pico-form-element-active-background-color: light-dark(#ffffff, #1e2022);
-  --pico-table-row-stripped-background-color: light-dark(rgba(0, 0, 0, 0.025), rgba(255, 255, 255, 0.025));
   --pico-modal-overlay-background-color: light-dark(rgba(235, 237, 239, 0.78), rgba(8, 9, 10, 0.78));
-  --pico-mark-background-color: light-dark(#e6f4ee, #0d3a2a);
+  --tn-warm: light-dark(#b45309, #e6a23c);
+  --tn-warm-tint: light-dark(rgba(180, 83, 9, 0.09), rgba(230, 162, 60, 0.14));
+  --tn-warm-border: light-dark(rgba(180, 83, 9, 0.28), rgba(230, 162, 60, 0.34));
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -78,9 +75,9 @@
   text-decoration: none;
 }
 
-/* Typography refinement Pico doesn't prescribe */
+/* Typography constraints */
 h1 {
-  font-size: clamp(2rem, 1.35rem + 2.2vw, 3.15rem);
+  font-size: clamp(2rem, 1.35rem + 2.2vw, 3.1rem);
   text-wrap: balance;
 }
 
@@ -101,7 +98,7 @@ h3 {
   font-size: 0.78rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--pico-primary);
+  color: var(--tn-warm);
 }
 
 /* Site header & responsive popover navbar */
@@ -133,19 +130,6 @@ h3 {
 
 .brand-link:hover {
   color: var(--pico-primary);
-}
-
-.brand-domains {
-  color: var(--pico-muted-color);
-  font-family: var(--pico-font-family-monospace);
-  font-weight: 400;
-  font-size: 0.78rem;
-}
-
-@media (max-width: 640px) {
-  .brand-domains {
-    display: none;
-  }
 }
 
 .header-controls {
@@ -181,7 +165,6 @@ h3 {
   font-size: 0.85rem;
 }
 
-/* Theme icon visibility follows <meta name="color-scheme"> + OS preference */
 .theme-toggle .icon-sun {
   display: none;
 }
@@ -268,10 +251,27 @@ h3 {
   transition: none !important;
 }
 
-/* Multi-row responsive card grid (Pico's .grid fits all children into 1 row) */
+/* Hero */
+.hero-section {
+  padding-block: clamp(1.5rem, 3vw, 2.75rem) 0.5rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-block: 1.35rem 0;
+}
+
+.hero-actions :is(button, [role="button"]) {
+  margin-bottom: 0;
+}
+
+/* Multi-row responsive card grid (1 lead card + 2x2 grid) */
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
   gap: calc(var(--pico-spacing) * 1.25);
 }
 
@@ -286,6 +286,23 @@ h3 {
   margin-top: auto;
 }
 
+@media (min-width: 768px) {
+  .featured-lead {
+    grid-column: 1 / -1;
+  }
+
+  .featured-lead-body {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  .featured-lead-body .project-visual {
+    margin-bottom: 0;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .card-grid > article {
     transition: border-color var(--pico-transition), translate var(--pico-transition);
@@ -294,44 +311,6 @@ h3 {
     border-color: var(--pico-primary);
     translate: 0 -2px;
   }
-}
-
-/* Hero & compact metrics strip */
-.hero-section {
-  padding-block: clamp(1.5rem, 3vw, 3rem) 1rem;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.65rem;
-  margin-block: 1.5rem 2rem;
-}
-
-.hero-actions :is(button, [role="button"]) {
-  margin-bottom: 0;
-}
-
-.stat-tile {
-  margin-bottom: 0;
-  padding: 0.9rem 1.05rem;
-  border: var(--pico-border-width) solid var(--pico-muted-border-color);
-}
-
-.stat-label {
-  display: block;
-  margin-bottom: 0.2rem;
-  font-size: 0.78rem;
-  font-family: var(--pico-font-family-monospace);
-  color: var(--pico-muted-color);
-}
-
-.stat-value {
-  font-weight: 700;
-  font-size: 0.96rem;
-  color: var(--pico-h2-color);
-  overflow-wrap: normal;
 }
 
 /* Inline SVG architectural visual frame */
@@ -353,7 +332,7 @@ h3 {
   block-size: 100%;
 }
 
-/* Card header layout & compact stack tags */
+/* Card header, category pill, stack tags, and notices */
 .card-head {
   display: flex;
   align-items: baseline;
@@ -367,9 +346,14 @@ h3 {
 }
 
 .domain-code {
+  padding: 0.15rem 0.5rem;
+  border: var(--pico-border-width) solid var(--tn-warm-border);
+  border-radius: var(--pico-border-radius);
+  background: var(--tn-warm-tint);
   font-family: var(--pico-font-family-monospace);
-  font-size: 0.75rem;
-  color: var(--pico-primary);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--tn-warm);
   white-space: nowrap;
 }
 
@@ -396,12 +380,29 @@ h3 {
   line-height: 1.4;
 }
 
+.notice-note {
+  margin: 0 0 0.9rem;
+  padding: 0.45rem 0.75rem;
+  border-inline-start: 3px solid var(--tn-warm);
+  border-radius: 0 var(--pico-border-radius) var(--pico-border-radius) 0;
+  background: var(--tn-warm-tint);
+  color: var(--pico-color);
+  font-size: 0.85rem;
+}
+
 .card-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
+}
+
+.card-actions-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  align-items: center;
 }
 
 .card-actions button,
@@ -411,61 +412,7 @@ h3 {
   font-size: 0.88rem;
 }
 
-/* Catalog search & category filter pills */
-.catalog-toolbar {
-  display: grid;
-  gap: 0.85rem;
-  margin-bottom: 1rem;
-}
-
-.filter-bar {
-  display: flex;
-  flex-wrap: wrap;
-  flex-wrap: balance;
-  gap: 0.45rem;
-}
-
-.filter-bar button {
-  margin-bottom: 0;
-  padding: 0.4rem 0.85rem;
-  font-size: 0.875rem;
-}
-
-.filter-bar button.outline[aria-pressed="true"],
-.filter-bar button.outline[aria-pressed="true"]:is(:hover, :active, :focus) {
-  --pico-background-color: var(--pico-primary-background);
-  --pico-border-color: var(--pico-primary-border);
-  --pico-color: var(--pico-primary-inverse);
-}
-
-@media (forced-colors: active) {
-  .filter-bar button.outline[aria-pressed="true"] {
-    forced-color-adjust: none;
-    background-color: Highlight;
-    border-color: Highlight;
-    color: HighlightText;
-  }
-}
-
-#catalog table caption {
-  text-align: start;
-  color: var(--pico-muted-color);
-  font-size: 0.85rem;
-  margin-bottom: 0.5rem;
-}
-
-#catalog table td:nth-child(2),
-#catalog table td:last-child {
-  white-space: nowrap;
-}
-
-#catalog table td code {
-  padding: 0.18rem 0.45rem;
-  margin-block: 0.125rem;
-  font-size: 0.78em;
-}
-
-/* Prevent scroll chaining behind modal dialogs */
+/* Native modal dialog scroll containment & specs */
 dialog:modal {
   overscroll-behavior: contain;
 }
@@ -498,13 +445,10 @@ dialog article > header h1 {
   font-weight: 600;
 }
 
+/* About & Contact */
 #about .grid > article {
   margin-bottom: 0;
   border: var(--pico-border-width) solid var(--pico-muted-border-color);
-}
-
-#contact .hero-actions {
-  margin-block: 1.25rem 0;
 }
 
 .contact-list {

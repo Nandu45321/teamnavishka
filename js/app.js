@@ -75,7 +75,7 @@
     }
   });
 
-  /* Responsive popover navigation (follows Modern Web Guidance navbar spec) */
+  /* Responsive popover navigation */
   const header = document.querySelector('.site-header');
   const inner = document.querySelector('.header-inner');
   const menu = document.getElementById('site-menu');
@@ -132,74 +132,6 @@
           menu.hidePopover();
         }
       }
-    });
-  }
-
-  /* Project catalog category filter + live search */
-  const filterButtons = Array.from(document.querySelectorAll('[data-filter]'));
-  const searchInput = document.getElementById('project-search');
-  const rows = Array.from(document.querySelectorAll('#catalog-body tr'));
-  const countEl = document.getElementById('catalog-count');
-  const emptyEl = document.getElementById('catalog-empty');
-  const resetBtn = document.getElementById('catalog-reset');
-
-  let activeCategory = 'all';
-  let announceTimer = null;
-
-  function applyCatalogFilter(immediateAnnounce = false) {
-    const query = (searchInput?.value ?? '').trim().toLowerCase();
-    let visible = 0;
-
-    for (const row of rows) {
-      const rowCategory = row.dataset.category || '';
-      const rowText = row.textContent.toLowerCase();
-      const matchesCategory = activeCategory === 'all' || rowCategory === activeCategory;
-      const matchesSearch = !query || rowText.includes(query);
-      const show = matchesCategory && matchesSearch;
-      row.hidden = !show;
-      if (show) visible += 1;
-    }
-
-    if (emptyEl) {
-      emptyEl.hidden = visible > 0;
-    }
-
-    const updateAnnouncement = () => {
-      if (countEl) {
-        countEl.textContent = `Showing ${visible} of ${rows.length} projects`;
-      }
-    };
-
-    if (announceTimer) clearTimeout(announceTimer);
-    if (immediateAnnounce) {
-      updateAnnouncement();
-    } else {
-      announceTimer = setTimeout(updateAnnouncement, 250);
-    }
-  }
-
-  for (const btn of filterButtons) {
-    btn.addEventListener('click', () => {
-      activeCategory = btn.dataset.filter || 'all';
-      for (const other of filterButtons) {
-        other.setAttribute('aria-pressed', String(other === btn));
-      }
-      applyCatalogFilter(true);
-    });
-  }
-
-  if (searchInput) {
-    searchInput.addEventListener('input', () => applyCatalogFilter(false));
-  }
-
-  if (resetBtn) {
-    resetBtn.addEventListener('click', () => {
-      activeCategory = 'all';
-      if (searchInput) searchInput.value = '';
-      for (const btn of filterButtons) {
-        btn.setAttribute('aria-pressed', String(btn.dataset.filter === 'all'));
-      }
-      applyCatalogFilter(true);
     });
   }
 

@@ -2,15 +2,15 @@
   <style>
     .bg { fill: #007a50; }
     .fg { stroke: #ffffff; fill: none; }
-    .dot { fill: #ffffff; }
+    .dot { fill: #f59e0b; }
     @media (prefers-color-scheme: dark) {
       .bg { fill: #00b478; }
       .fg { stroke: #111214; }
-      .dot { fill: #111214; }
+      .dot { fill: #fbbf24; }
     }
   </style>
   <rect class="bg" x="4" y="4" width="56" height="56" rx="14" />
   <path class="fg" d="M18 44V20l14 24V20" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
   <path class="fg" d="M38 20h10M43 20v24" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
-  <circle class="dot" cx="48" cy="44" r="2.75" />
+  <circle class="dot" cx="48" cy="44" r="3.25" />
 </svg>
