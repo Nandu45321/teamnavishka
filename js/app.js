@@ -135,14 +135,27 @@
     });
   }
 
-  /* Native <dialog> modal controllers + Safari closedby="any" fallback */
+  /* Native <dialog> modal controllers + clickable project cards + outside-card light dismiss */
+  const openModalById = (targetId) => {
+    const dialog = targetId ? document.getElementById(targetId) : null;
+    if (dialog && typeof dialog.showModal === 'function') {
+      dialog.showModal();
+    }
+  };
+
   for (const trigger of document.querySelectorAll('[data-dialog]')) {
     trigger.addEventListener('click', () => {
-      const targetId = trigger.getAttribute('data-dialog');
-      const dialog = targetId ? document.getElementById(targetId) : null;
-      if (dialog && typeof dialog.showModal === 'function') {
-        dialog.showModal();
-      }
+      openModalById(trigger.getAttribute('data-dialog'));
+    });
+  }
+
+  for (const card of document.querySelectorAll('#projects .card-grid > article')) {
+    const trigger = card.querySelector('[data-dialog]');
+    if (!trigger) continue;
+    card.addEventListener('click', (event) => {
+      if (event.target.closest('a, button, summary, input, select, textarea')) return;
+      if (window.getSelection && window.getSelection().toString().length > 0) return;
+      openModalById(trigger.getAttribute('data-dialog'));
     });
   }
 
@@ -152,33 +165,36 @@
     });
   }
 
+  const isOutsideCard = (event, dialog) => {
+    const card = dialog.querySelector('article');
+    if (!card) return false;
+    const rect = card.getBoundingClientRect();
+    return (
+      event.clientX < rect.left ||
+      event.clientX > rect.right ||
+      event.clientY < rect.top ||
+      event.clientY > rect.bottom
+    );
+  };
+
   for (const dialog of document.querySelectorAll('dialog')) {
     dialog.addEventListener('close', () => {
       dialog.returnValue = '';
     });
-  }
 
-  if (!('closedBy' in HTMLDialogElement.prototype)) {
-    const isOutsideCard = (event, dialog) => {
-      const card = dialog.querySelector('article') || dialog;
-      const rect = card.getBoundingClientRect();
-      return (
-        event.clientX < rect.left ||
-        event.clientX > rect.right ||
-        event.clientY < rect.top ||
-        event.clientY > rect.bottom
-      );
-    };
-
-    for (const dialog of document.querySelectorAll('dialog[closedby="any"]')) {
+    if (dialog.getAttribute('closedby') === 'any') {
       let pressedOutside = false;
       dialog.addEventListener('pointerdown', (event) => {
-        pressedOutside = isOutsideCard(event, dialog);
+        pressedOutside = event.button === 0 && isOutsideCard(event, dialog);
       });
       dialog.addEventListener('pointerup', (event) => {
-        if (pressedOutside && isOutsideCard(event, dialog)) {
+        if (pressedOutside && dialog.open && isOutsideCard(event, dialog)) {
           dialog.close('backdrop');
         }
+        pressedOutside = false;
+      });
+      dialog.addEventListener('pointercancel', () => {
+        pressedOutside = false;
       });
     }
   }

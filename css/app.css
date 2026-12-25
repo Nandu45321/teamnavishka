@@ -91,6 +91,17 @@ h3 {
   text-wrap: pretty;
 }
 
+/* External redirect icon glued via non-breaking space so it never orphans on line wrap */
+a[target="_blank"]::after {
+  content: "\00a0";
+  padding-inline-start: 0.85em;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'/%3E%3Cpolyline points='15 3 21 3 21 9'/%3E%3Cline x1='10' y1='14' x2='21' y2='3'/%3E%3C/svg%3E") no-repeat right center / 0.85em 0.85em;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'/%3E%3Cpolyline points='15 3 21 3 21 9'/%3E%3Cline x1='10' y1='14' x2='21' y2='3'/%3E%3C/svg%3E") no-repeat right center / 0.85em 0.85em;
+  pointer-events: none;
+  forced-color-adjust: none;
+}
+
 .eyebrow {
   display: inline-block;
   margin-block-end: 0.65rem;
@@ -268,10 +279,10 @@ h3 {
   margin-bottom: 0;
 }
 
-/* Multi-row responsive card grid (1 lead card + 2x2 grid) */
+/* Multi-row responsive card grid (1 lead card + 3-column row) */
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
   gap: calc(var(--pico-spacing) * 1.25);
 }
 
@@ -280,6 +291,7 @@ h3 {
   flex-direction: column;
   margin-bottom: 0;
   border: var(--pico-border-width) solid var(--pico-muted-border-color);
+  cursor: pointer;
 }
 
 .card-grid > article > footer {
@@ -425,6 +437,23 @@ dialog::backdrop {
 dialog article > header h1 {
   font-size: 1.45rem;
   margin-bottom: 0;
+}
+
+dialog article > footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.65rem;
+}
+
+dialog article > footer form {
+  display: contents;
+}
+
+dialog article > footer :is(button, [role="button"]) {
+  width: auto;
+  margin: 0;
 }
 
 .spec-list {
