@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Not Found | Team Navishka</title>
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem('color-scheme');
+      if (saved === 'light' || saved === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch {}
+  </script>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/pico.cyan.min.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <main class="container">
+    <article>
+      <header>
+        <span class="eyebrow">404 &middot; teamnavishka.in / .com</span>
+        <h1>Route not found</h1>
+      </header>
+      <p class="prose">
+        The requested page does not exist on Team Navishka. Return to the studio homepage to browse
+        projects, architecture specs, and contact links.
+      </p>
+      <footer>
+        <a href="./" role="button">Back to Team Navishka</a>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

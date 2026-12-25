@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team Navishka — Software, Scientific Computing &amp; Mobile Engineering</title>
+  <meta name="description" content="Official home of Team Navishka (teamnavishka.in &amp; teamnavishka.com) by Yamulapalli Nandu Navadeep — building campus digital twins in Godot 4, quantitative ML pipelines, deterministic simulation engines, and zero-asset web graphics.">
+  <meta name="author" content="Yamulapalli Nandu Navadeep">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem('color-scheme');
+      if (saved === 'light' || saved === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch {}
+  </script>
+  <meta property="og:title" content="Team Navishka — Engineering &amp; Software Studio">
+  <meta property="og:description" content="Independent engineering studio at teamnavishka.in &amp; teamnavishka.com: Godot 4 mobile apps, quantitative finance ML, simulation engines, and scientific tools.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://teamnavishka.com/">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/pico.cyan.min.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link" aria-current="page">
+        <svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect x="4" y="4" width="56" height="56" rx="14" fill="var(--pico-primary-background)" />
+          <path d="M18 44V20l14 24V20" stroke="var(--pico-primary-inverse)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M38 20h10M43 20v24" stroke="var(--pico-primary-inverse)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="48" cy="44" r="2.75" fill="var(--pico-primary-inverse)" />
+        </svg>
+        <span>Team Navishka</span>
+        <span class="brand-domains">.in / .com</span>
+      </a>
+
+      <div class="header-controls">
+        <nav class="site-nav" aria-label="Primary">
+          <button
+            class="menu-button secondary outline"
+            type="button"
+            popovertarget="site-menu"
+            popovertargetaction="toggle"
+            aria-controls="site-menu"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+            <span>Menu</span>
+          </button>
+
+          <ul id="site-menu" class="site-menu" popover="auto">
+            <li><a href="#featured">Featured</a></li>
+            <li><a href="#catalog">Projects</a></li>
+            <li><a href="#approach">Approach</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <button
+          id="theme-toggle"
+          class="theme-toggle secondary outline"
+          type="button"
+          aria-label="Switch theme"
+        >
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <span id="theme-toggle-label">Theme</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero-section">
+      <span class="eyebrow">teamnavishka.in &middot; teamnavishka.com &middot; @Nandu45321</span>
+      <h1 id="main-content" tabindex="-1">Building software across mobile, quantitative math, and simulation.</h1>
+      <p class="prose">
+        Team Navishka is the independent engineering studio and project home of
+        <strong>Yamulapalli Nandu Navadeep</strong> — BS-MS Physics &amp; Data Science at
+        IISER Thiruvananthapuram. Here live shipped mobile digital twins, spatial mapping
+        pipelines, Indian equity pattern search engines, hackathon simulators, and
+        programmatic canvas films.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#featured" role="button">Explore Featured Builds</a>
+        <a href="#catalog" role="button" class="secondary outline">Browse 16 Projects</a>
+        <a href="https://github.com/Nandu45321" role="button" class="contrast outline" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+      </div>
+
+      <div class="grid">
+        <article class="stat-tile">
+          <span class="stat-label">FLAGSHIP RELEASE</span>
+          <span class="stat-value">Dubbodu (Godot 4 &middot; Android / iOS)</span>
+        </article>
+        <article class="stat-tile">
+          <span class="stat-label">CORE DOMAINS</span>
+          <span class="stat-value">Mobile &middot; Quant ML &middot; Engines</span>
+        </article>
+        <article class="stat-tile">
+          <span class="stat-label">PRIMARY STACK</span>
+          <span class="stat-value">Python &middot; GDScript &middot; Web &middot; Docker</span>
+        </article>
+        <article class="stat-tile">
+          <span class="stat-label">OPEN SOURCE</span>
+          <span class="stat-value"><a href="https://github.com/Nandu45321" target="_blank" rel="noopener noreferrer">@Nandu45321 on GitHub</a></span>
+        </article>
+      </div>
+    </section>
+
+    <hr>
+
+    <section id="featured">
+      <hgroup>
+        <h2>Featured Engineering Builds</h2>
+        <p>Six flagship systems built from first principles — inspect each architecture diagram and technical specification.</p>
+      </hgroup>
+
+      <div class="card-grid">
+        <!-- 1. Dubbodu -->
+        <article>
+          <header class="card-head">
+            <h3>Dubbodu</h3>
+            <span class="domain-code">MOBILE / SPATIAL</span>
+          </header>
+
+          <div class="project-visual">
+            <svg viewBox="0 0 360 200" fill="none" aria-hidden="true">
+              <rect x="16" y="18" width="210" height="164" rx="10" stroke="var(--pico-muted-border-color)" stroke-width="2" />
+              <polygon points="36,48 92,38 118,84 52,102" stroke="var(--pico-muted-color)" stroke-width="1.75" />
+              <polygon points="132,46 204,54 196,112 138,100" stroke="var(--pico-muted-color)" stroke-width="1.75" />
+              <polygon points="44,118 148,118 158,162 44,162" stroke="var(--pico-muted-color)" stroke-width="1.75" />
+              <path d="M72 72 L125 88 L170 76 L170 134 L106 142" stroke="var(--pico-primary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="72" cy="72" r="5" fill="var(--pico-primary)" />
+              <circle cx="125" cy="88" r="5" fill="var(--pico-background-color)" stroke="var(--pico-primary)" stroke-width="2.5" />
+              <circle cx="170" cy="76" r="5" fill="var(--pico-background-color)" stroke="var(--pico-primary)" stroke-width="2.5" />
+              <circle cx="106" cy="142" r="6" fill="var(--pico-primary)" />
+              <rect x="244" y="22" width="100" height="156" rx="14" stroke="currentColor" stroke-width="2" />
+              <line x1="278" y1="32" x2="310" y2="32" stroke="var(--pico-muted-color)" stroke-width="2" stroke-linecap="round" />
+              <circle cx="294" cy="78" r="24" stroke="var(--pico-primary)" stroke-width="2" stroke-dasharray="4 3" />
+              <ellipse cx="294" cy="78" rx="24" ry="9" stroke="var(--pico-primary)" stroke-width="1.5" />
+              <rect x="258" y="114" width="72" height="18" rx="4" stroke="var(--pico-muted-color)" stroke-width="1.5" />
+              <rect x="258" y="140" width="72" height="18" rx="4" stroke="var(--pico-muted-color)" stroke-width="1.5" />
+            </svg>
+          </div>
+
+          <p>
+            Campus digital twin for IISER Thiruvananthapuram built in <strong>Godot 4</strong>. Combines
+            lossless vector-only indoor floor plans, a 360&deg; equirectangular panorama walker with gyro
+            controls, live timetables, mess menus, bus schedules, and offline ETag CDN caching.
+          </p>
+
+          <ul class="tags" role="list">
+            <li>Godot 4 / GDScript</li>
+            <li>Android &amp; iOS</li>
+            <li>Cloudflare R2</li>
+            <li>Firebase</li>
+          </ul>
+
+          <footer class="card-actions">
+            <button type="button" data-dialog="dialog-dubbodu">Architecture &amp; Specs</button>
+            <a href="https://github.com/Nandu45321/Dubbodu" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </footer>
+        </article>
+
+        <!-- 2. Dubbodu Spatial & AES-256 Tooling -->
+        <article>
+          <header class="card-head">
+            <h3>Spatial &amp; AES-256 Pipeline</h3>
+            <span class="domain-code">TOOLING / SEC</span>
+          </header>
+
+          <div class="project-visual">
+            <svg viewBox="0 0 360 200" fill="none" aria-hidden="true">
+              <rect x="18" y="54" width="84" height="92" rx="8" stroke="var(--pico-muted-color)" stroke-width="2" />
+              <path d="M32 76h56v48H32z" stroke="var(--pico-primary)" stroke-width="1.75" stroke-dasharray="4 3" />
+              <path d="M32 100h56M60 76v48" stroke="var(--pico-muted-color)" stroke-width="1.5" />
+              <path d="M108 100h24" stroke="var(--pico-primary)" stroke-width="2.5" stroke-linecap="round" />
+              <polygon points="128,94 138,100 128,106" fill="var(--pico-primary)" />
+              <rect x="142" y="54" width="84" height="92" rx="8" stroke="currentColor" stroke-width="2" />
+              <circle cx="166" cy="84" r="7" stroke="var(--pico-primary)" stroke-width="2" />
+              <circle cx="202" cy="84" r="7" stroke="var(--pico-primary)" stroke-width="2" />
+              <circle cx="184" cy="118" r="7" stroke="var(--pico-primary)" stroke-width="2" />
+              <path d="M172 88l10 24M196 88l-10 24M173 84h22" stroke="var(--pico-muted-color)" stroke-width="1.75" />
+              <path d="M232 100h24" stroke="var(--pico-primary)" stroke-width="2.5" stroke-linecap="round" />
+              <polygon points="252,94 262,100 252,106" fill="var(--pico-primary)" />
+              <path d="M304 46l36 16v34c0 24-15 44-36 52-21-8-36-28-36-52V62l36-16Z" stroke="var(--pico-primary)" stroke-width="2.25" />
+              <rect x="292" y="88" width="24" height="18" rx="3" stroke="currentColor" stroke-width="1.75" />
+              <path d="M297 88v-6a7 7 0 0 1 14 0v6" stroke="currentColor" stroke-width="1.75" />
+            </svg>
+          </div>
+
+          <p>
+            Dockerized authoring stack for Dubbodu: OpenCV floor-plan wall/quad vectorizer in FastAPI,
+            React + Vite + Pannellum 360&deg; panorama orienter with atomic R2 publishing, plus a Python
+            AES-256 export key &amp; GDScript tokenizer hardener for Godot 4 builds.
+          </p>
+
+          <ul class="tags" role="list">
+            <li>FastAPI / OpenCV</li>
+            <li>React + Vite</li>
+            <li>Docker Compose</li>
+            <li>AES-256</li>
+          </ul>
+
+          <footer class="card-actions">
+            <button type="button" data-dialog="dialog-tooling">Architecture &amp; Specs</button>
+            <a href="https://github.com/Nandu45321/dubbodu-panorama-processor" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </footer>
+        </article>
+
+        <!-- 3. StockCurve -->
+        <article>
+          <header class="card-head">
+            <h3>StockCurve</h3>
+            <span class="domain-code">QUANT / ML</span>
+          </header>
+
+          <div class="project-visual">
+            <svg viewBox="0 0 360 200" fill="none" aria-hidden="true">
+              <rect x="18" y="26" width="144" height="148" rx="8" stroke="var(--pico-muted-color)" stroke-width="1.75" />
+              <path d="M32 138 L62 114 L84 126 L112 72 L146 56" stroke="var(--pico-primary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              <line x1="32" y1="154" x2="146" y2="154" stroke="var(--pico-muted-border-color)" stroke-width="1.5" />
+              <path d="M168 100h24" stroke="var(--pico-primary)" stroke-width="2.5" stroke-linecap="round" />
+              <polygon points="188,94 198,100 188,106" fill="var(--pico-primary)" />
+              <rect x="200" y="26" width="142" height="148" rx="8" stroke="var(--pico-muted-color)" stroke-width="1.75" />
+              <path d="M214 142 L242 118 L266 128 L294 78 L328 60" stroke="var(--pico-muted-color)" stroke-width="1.75" stroke-dasharray="4 3" />
+              <path d="M214 136 L242 110 L268 122 L296 70 L328 54" stroke="var(--pico-primary)" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" />
+              <rect x="214" y="38" width="44" height="14" rx="3" stroke="var(--pico-primary)" stroke-width="1.25" />
+              <rect x="264" y="38" width="44" height="14" rx="3" stroke="var(--pico-muted-color)" stroke-width="1.25" />
+            </svg>
+          </div>
+
+          <p>
+            &ldquo;Shazam for Stocks&rdquo; — sketch-based pattern retrieval across NSE/BSE Nifty 500
+            windows. Streams live matching stages over SSE: hard variance filters, smoothed Euclidean
+            distance, FFT spectral magnitude alignment, and a PyTorch Siamese neural matcher.
+          </p>
+
+          <ul class="tags" role="list">
+            <li>Python / NumPy</li>
+            <li>FFT &amp; Siamese NN</li>
+            <li>SSE Streaming</li>
+            <li>Pico.css</li>
+          </ul>
+
+          <footer class="card-actions">
+            <button type="button" data-dialog="dialog-stockcurve">Architecture &amp; Specs</button>
+            <a href="https://github.com/Nandu45321/StockCurve" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </footer>
+        </article>
+
+        <!-- 4. NIFTY Options ML Pipeline -->
+        <article>
+          <header class="card-head">
+            <h3>NIFTY Options ML</h3>
+            <span class="domain-code">DERIVATIVES</span>
+          </header>
+
+          <div class="project-visual">
+            <svg viewBox="0 0 360 200" fill="none" aria-hidden="true">
+              <line x1="30" y1="164" x2="330" y2="164" stroke="var(--pico-muted-color)" stroke-width="1.5" />
+              <line x1="30" y1="36" x2="330" y2="36" stroke="var(--pico-muted-color)" stroke-width="1.25" stroke-dasharray="5 4" />
+              <line x1="30" y1="138" x2="330" y2="138" stroke="var(--pico-muted-color)" stroke-width="1.25" stroke-dasharray="5 4" />
+              <path d="M36 108 Q110 156 180 96 T324 52" stroke="var(--pico-primary)" stroke-width="3" stroke-linecap="round" />
+              <line x1="88" y1="98" x2="88" y2="136" stroke="currentColor" stroke-width="2" />
+              <rect x="82" y="106" width="12" height="22" fill="var(--pico-primary)" />
+              <line x1="142" y1="84" x2="142" y2="128" stroke="currentColor" stroke-width="2" />
+              <rect x="136" y="92" width="12" height="24" stroke="currentColor" stroke-width="1.75" fill="var(--pico-background-color)" />
+              <line x1="210" y1="68" x2="210" y2="112" stroke="currentColor" stroke-width="2" />
+              <rect x="204" y="76" width="12" height="26" fill="var(--pico-primary)" />
+              <line x1="274" y1="46" x2="274" y2="94" stroke="currentColor" stroke-width="2" />
+              <rect x="268" y="54" width="12" height="28" fill="var(--pico-primary)" />
+            </svg>
+          </div>
+
+          <p>
+            Walk-forward XGBoost options pipeline using 5-minute NIFTY OHLCV, India VIX, and options
+            chains. Computes Black-Scholes Greeks &amp; IV Rank, labels triple-barrier outcomes across
+            Directional, Theta Decay &amp; Vol Arb strategies, and backtests with NSE slippage &amp; STT.
+          </p>
+
+          <ul class="tags" role="list">
+            <li>XGBoost</li>
+            <li>Black-Scholes</li>
+            <li>Triple-Barrier</li>
+            <li>INDstocks API</li>
+          </ul>
+
+          <footer class="card-actions">
+            <button type="button" data-dialog="dialog-trading">Architecture &amp; Specs</button>
+            <a href="#catalog">View in Index</a>
+          </footer>
+        </article>
+
+        <!-- 5. Codessey Hackathon Engines -->
+        <article>
+          <header class="card-head">
+            <h3>Codessey Arena Engines</h3>
+            <span class="domain-code">SIMULATION</span>
+          </header>
+
+          <div class="project-visual">
+            <svg viewBox="0 0 360 200" fill="none" aria-hidden="true">
+              <rect x="18" y="24" width="150" height="152" rx="8" stroke="var(--pico-muted-color)" stroke-width="1.75" />
+              <circle cx="42" cy="52" r="8" stroke="var(--pico-primary)" stroke-width="2.5" />
+              <path d="M50 52 H96 V98 H138 V146" stroke="var(--pico-primary)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M96 98 V138" stroke="var(--pico-muted-color)" stroke-width="4" stroke-linecap="round" />
+              <rect x="64" y="114" width="20" height="20" rx="2" fill="var(--pico-muted-color)" />
+              <rect x="114" y="42" width="24" height="24" rx="2" fill="var(--pico-muted-color)" />
+              <circle cx="138" cy="148" r="8" fill="var(--pico-primary)" />
+              <rect x="192" y="24" width="150" height="152" rx="8" stroke="var(--pico-muted-color)" stroke-width="1.75" />
+              <path d="M192 100 H342" stroke="var(--pico-primary)" stroke-width="6" stroke-opacity="0.35" />
+              <rect x="218" y="88" width="26" height="24" rx="3" fill="var(--pico-background-color)" stroke="currentColor" stroke-width="2" />
+              <rect x="290" y="88" width="26" height="24" rx="3" fill="var(--pico-background-color)" stroke="currentColor" stroke-width="2" />
+              <circle cx="231" cy="52" r="10" stroke="var(--pico-primary)" stroke-width="2.25" />
+              <circle cx="303" cy="148" r="10" stroke="currentColor" stroke-width="2.25" />
+            </svg>
+          </div>
+
+          <p>
+            Deterministic hackathon simulation platforms for Coding Club of IISER TVM: the
+            <em>Pipeline Puzzle</em> 200&times;200 geometric pipe router with JSON-IPC bot isolation,
+            and the <em>Clash Royale 1v1 Autonomous Arena</em> running declarative <code>.md</code>
+            commander rulebooks at 60 FPS.
+          </p>
+
+          <ul class="tags" role="list">
+            <li>Python / Pygame</li>
+            <li>JSON IPC Sandbox</li>
+            <li>60 FPS Deterministic</li>
+            <li>CCIT IISER TVM</li>
+          </ul>
+
+          <footer class="card-actions">
+            <button type="button" data-dialog="dialog-codessey">Architecture &amp; Specs</button>
+            <a href="https://github.com/Nandu45321/Game-level-1-CCIT" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </footer>
+        </article>
+
+        <!-- 6. Potato? (HUM312) -->
+        <article>
+          <header class="card-head">
+            <h3>Potato? (HUM312 Film)</h3>
+            <span class="domain-code">GENERATIVE WEB</span>
+          </header>
+
+          <div class="project-visual">
+            <svg viewBox="0 0 360 200" fill="none" aria-hidden="true">
+              <rect x="24" y="24" width="312" height="128" rx="8" stroke="currentColor" stroke-width="2" />
+              <path d="M98 78 C96 54, 146 50, 152 74 C158 98, 134 118, 108 112 C94 108, 99 90, 98 78 Z" stroke="var(--pico-primary)" stroke-width="2.5" />
+              <circle cx="116" cy="76" r="2.2" fill="currentColor" />
+              <circle cx="132" cy="76" r="2.2" fill="currentColor" />
+              <path d="M166 84 h32" stroke="var(--pico-muted-color)" stroke-width="2" stroke-dasharray="4 3" />
+              <polygon points="222,60 264,60 272,106 214,106" stroke="var(--pico-primary)" stroke-width="2.25" />
+              <circle cx="243" cy="84" r="10" stroke="currentColor" stroke-width="1.75" />
+              <path d="M36 172 H324" stroke="var(--pico-muted-border-color)" stroke-width="3" stroke-linecap="round" />
+              <path d="M36 172 H208" stroke="var(--pico-primary)" stroke-width="3" stroke-linecap="round" />
+              <circle cx="208" cy="172" r="5" fill="var(--pico-primary)" />
+            </svg>
+          </div>
+
+          <p>
+            A 5-minute 23-second (323s) real-time 1080p 60fps hand-drawn video essay rendered live in the
+            browser with zero external image, video, or audio files. Powered by Rough.js slow line-boil,
+            vertex morphing, Tone.js procedural foley, and <code>MediaRecorder</code> export.
+          </p>
+
+          <ul class="tags" role="list">
+            <li>HTML5 Canvas</li>
+            <li>Rough.js &amp; GSAP</li>
+            <li>Tone.js Foley</li>
+            <li>MediaRecorder</li>
+          </ul>
+
+          <footer class="card-actions">
+            <button type="button" data-dialog="dialog-potato">Architecture &amp; Specs</button>
+            <a href="#catalog">View in Index</a>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+    <hr>
+
+    <section id="catalog">
+      <hgroup>
+        <h2>Complete Project Index</h2>
+        <p>All sixteen active builds, course &amp; research notebooks, civic maps, and systems experiments from <code>~/Projects</code>.</p>
+      </hgroup>
+
+      <div class="catalog-toolbar">
+        <search>
+          <label for="project-search" class="visually-hidden">Filter projects by keyword or technology</label>
+          <input
+            type="search"
+            id="project-search"
+            placeholder="Filter by keyword, language, or stack (e.g. Godot, Python, Docker, Rust)..."
+          >
+        </search>
+
+        <div class="filter-bar" role="group" aria-label="Filter projects by domain">
+          <button type="button" class="outline" data-filter="all" aria-pressed="true">All (16)</button>
+          <button type="button" class="outline" data-filter="apps" aria-pressed="false">Apps &amp; Web (5)</button>
+          <button type="button" class="outline" data-filter="quant" aria-pressed="false">Quant &amp; ML (2)</button>
+          <button type="button" class="outline" data-filter="science" aria-pressed="false">Science &amp; Physics (3)</button>
+          <button type="button" class="outline" data-filter="systems" aria-pressed="false">Engines &amp; Systems (6)</button>
+        </div>
+      </div>
+
+      <p id="catalog-count" aria-live="polite"><small>Showing 16 of 16 projects</small></p>
+
+      <div class="overflow-auto">
+        <table class="striped">
+          <caption>Verified projects across mobile engineering, quantitative finance, scientific computing, and developer tooling.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Project</th>
+              <th scope="col">Domain</th>
+              <th scope="col">Summary</th>
+              <th scope="col">Stack</th>
+              <th scope="col">Source</th>
+            </tr>
+          </thead>
+          <tbody id="catalog-body">
+            <tr data-category="apps">
+              <th scope="row">Dubbodu</th>
+              <td>Apps &amp; Web</td>
+              <td>Campus digital twin with vector-only indoor floor plans, 360&deg; panorama graph, live timetables, mess &amp; bus schedules.</td>
+              <td><code>Godot 4</code> <code>GDScript</code> <code>Android/iOS</code> <code>R2</code></td>
+              <td><a href="https://github.com/Nandu45321/Dubbodu" target="_blank" rel="noopener noreferrer">Repo</a></td>
+            </tr>
+            <tr data-category="systems">
+              <th scope="row">Dubbodu Panorama &amp; Map Tools</th>
+              <td>Engines &amp; Systems</td>
+              <td>FastAPI OpenCV floor-plan vectorizer, React/Vite Pannellum node-map editor, and atomic 3-tier WebP R2 publisher.</td>
+              <td><code>Python</code> <code>OpenCV</code> <code>React</code> <code>Docker</code></td>
+              <td><a href="https://github.com/Nandu45321/dubbodu-panorama-processor" target="_blank" rel="noopener noreferrer">Repo</a></td>
+            </tr>
+            <tr data-category="systems">
+              <th scope="row">Godot Secure AES-256 Universal</th>
+              <td>Engines &amp; Systems</td>
+              <td>Export hardening CLI patching AES-256 PCK encryption keys, random magic headers, and GDTokenizer seeds in Godot 4 source.</td>
+              <td><code>Python</code> <code>C++</code> <code>AES-256</code></td>
+              <td>Local tool</td>
+            </tr>
+            <tr data-category="quant">
+              <th scope="row">StockCurve (Shazam for Stocks)</th>
+              <td>Quant &amp; ML</td>
+              <td>Draw a stock curve to retrieve matching Nifty 500 windows via live SSE stages: variance filters, Euclidean, FFT &amp; Siamese NN.</td>
+              <td><code>Python</code> <code>NumPy</code> <code>PyTorch</code> <code>Pico.css</code></td>
+              <td><a href="https://github.com/Nandu45321/StockCurve" target="_blank" rel="noopener noreferrer">Repo</a></td>
+            </tr>
+            <tr data-category="quant">
+              <th scope="row">NIFTY Options ML Pipeline</th>
+              <td>Quant &amp; ML</td>
+              <td>Walk-forward XGBoost models with Black-Scholes Greeks, IV Rank, triple-barrier labels &amp; NSE cost-modeled P&amp;L backtesting.</td>
+              <td><code>Python</code> <code>XGBoost</code> <code>Pandas</code> <code>INDstocks</code></td>
+              <td>Local research</td>
+            </tr>
+            <tr data-category="systems">
+              <th scope="row">Pipeline Puzzle Hackathon Engine</th>
+              <td>Engines &amp; Systems</td>
+              <td>200&times;200 grid pipe-routing engine with T-junction arm geometry, Pygame replay viewer, and isolated JSON-IPC bot grader.</td>
+              <td><code>Python</code> <code>Pygame</code> <code>JSON IPC</code></td>
+              <td><a href="https://github.com/Nandu45321/Game-level-1-CCIT" target="_blank" rel="noopener noreferrer">Repo</a></td>
+            </tr>
+            <tr data-category="systems">
+              <th scope="row">Clash Royale 1v1 Autonomous Arena</th>
+              <td>Engines &amp; Systems</td>
+              <td>Deterministic 60 FPS two-lane river tournament engine pitting declarative <code>.md</code> commander rulebooks head-to-head.</td>
+              <td><code>Python</code> <code>Sim Engine</code> <code>Docker</code></td>
+              <td><a href="https://github.com/Coding-Club-of-IISER-Thiruvananthapuram/Hackathon-Round-3" target="_blank" rel="noopener noreferrer">CCIT Repo</a></td>
+            </tr>
+            <tr data-category="apps">
+              <th scope="row">Potato? (HUM312 Video Essay)</th>
+              <td>Apps &amp; Web</td>
+              <td>323-second 1080p60 zero-asset hand-drawn browser film with Rough.js slow line boil, vertex morphing &amp; Tone.js foley.</td>
+              <td><code>Vanilla JS</code> <code>Canvas</code> <code>Rough.js</code> <code>Tone.js</code></td>
+              <td>Local film</td>
+            </tr>
+            <tr data-category="apps">
+              <th scope="row">Freshers' Campus Map (IISER TVM)</th>
+              <td>Apps &amp; Web</td>
+              <td>Standalone browser guide map built from lossless inline SVG campus geometry, building footprints &amp; route previews.</td>
+              <td><code>HTML</code> <code>Inline SVG</code> <code>CSS</code></td>
+              <td>Local map</td>
+            </tr>
+            <tr data-category="apps">
+              <th scope="row">STC IISER TVM Web Portal</th>
+              <td>Apps &amp; Web</td>
+              <td>Science &amp; Technology Council club showcase, events manager &amp; containerized PostgreSQL backend for IISER TVM.</td>
+              <td><code>Flask</code> <code>PostgreSQL</code> <code>Docker</code></td>
+              <td><a href="https://github.com/Nandu45321/stc-web" target="_blank" rel="noopener noreferrer">Repo</a></td>
+            </tr>
+            <tr data-category="science">
+              <th scope="row">FloatChat (OceanGPT Explorer)</th>
+              <td>Science &amp; Physics</td>
+              <td>Natural-language-to-SQL oceanography explorer querying 85 Indian Ocean ARGO float telemetry series via LLM &amp; Plotly.</td>
+              <td><code>Streamlit</code> <code>Groq LLM</code> <code>PostgreSQL</code> <code>Plotly</code></td>
+              <td><a href="https://github.com/Nandu45321/floatchat-llm" target="_blank" rel="noopener noreferrer">Repo</a></td>
+            </tr>
+            <tr data-category="science">
+              <th scope="row">1D Fluid Diffusion &amp; Physics Labs</th>
+              <td>Science &amp; Physics</td>
+              <td>CFL-verified explicit Euler PDE diffusion solver paired with numerical methods (PHY324) and experimental physics scripts.</td>
+              <td><code>Python</code> <code>NumPy</code> <code>Matplotlib</code> <code>Jupyter</code></td>
+              <td><a href="https://github.com/Nandu45321/Fluid-Physics" target="_blank" rel="noopener noreferrer">Repo</a></td>
+            </tr>
+            <tr data-category="science">
+              <th scope="row">Quantum Speed Limit &amp; Spectral ML</th>
+              <td>Science &amp; Physics</td>
+              <td>SRM AP research notebooks on quantum evolution speed limits and DSC212 spectral decomposition of network graphs.</td>
+              <td><code>Jupyter</code> <code>SciPy</code> <code>Linear Algebra</code></td>
+              <td><a href="https://github.com/Nandu45321/QuantumSpeedLimit" target="_blank" rel="noopener noreferrer">Repo</a></td>
+            </tr>
+            <tr data-category="systems">
+              <th scope="row">ROCm GPU Lab &amp; Compose Stacks</th>
+              <td>Engines &amp; Systems</td>
+              <td>Containerized PyTorch ROCm environment tuned for AMD RX 7600S hardware alongside local Nginx/Python Compose services.</td>
+              <td><code>Docker</code> <code>ROCm</code> <code>HIP</code> <code>PyTorch</code></td>
+              <td>Local infra</td>
+            </tr>
+            <tr data-category="apps">
+              <th scope="row">Kotlin Coroutines &amp; Compose</th>
+              <td>Apps &amp; Web</td>
+              <td>Structured concurrency patterns covering suspend dispatchers, Kotlin Flows, Mutex synchronization &amp; Android UI drills.</td>
+              <td><code>Kotlin</code> <code>Coroutines</code> <code>Gradle</code></td>
+              <td><a href="https://github.com/Nandu45321/Kotlint-Coroutines-andForward" target="_blank" rel="noopener noreferrer">Repo</a></td>
+            </tr>
+            <tr data-category="systems">
+              <th scope="row">Rust Systems Workspace</th>
+              <td>Engines &amp; Systems</td>
+              <td>Foundational Cargo crates practicing ownership, memory safety, and zero-cost abstractions for future native tooling.</td>
+              <td><code>Rust</code> <code>Cargo</code></td>
+              <td>Local crates</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="catalog-empty" hidden>
+        <p>No projects match your current filter.</p>
+        <button type="button" id="catalog-reset" class="secondary outline">Reset filter</button>
+      </div>
+    </section>
+
+    <hr>
+
+    <section id="approach">
+      <hgroup>
+        <h2>Engineering Approach</h2>
+        <p>Architectural habits shared across mobile releases, simulation engines, and research prototypes.</p>
+      </hgroup>
+
+      <div class="card-grid">
+        <article>
+          <header><strong>01 &middot; Vector-First &amp; Zero-Waste</strong></header>
+          <p>
+            Prefer lossless vector geometry and procedural generation over heavy bitmaps. Whether
+            rendering campus floor plans in Godot 4 or synthesizing a 5-minute hand-drawn essay on an
+            HTML5 Canvas, keeping data mathematical keeps binaries lean and resolution-independent.
+          </p>
+        </article>
+
+        <article>
+          <header><strong>02 &middot; Clean UI &amp; Engine Separation</strong></header>
+          <p>
+            Views stay purely declarative and isolated behind service or pipeline boundaries. In
+            Dubbodu, UI sheets subscribe to autoload services; in StockCurve, all normalization and
+            FFT math lives in Python while the browser streams Server-Sent Events.
+          </p>
+        </article>
+
+        <article>
+          <header><strong>03 &middot; Offline Resilience &amp; Determinism</strong></header>
+          <p>
+            Real environments drop connections and hardware varies. Systems rely on HTTP ETag sync,
+            immutable versioned assets on Cloudflare R2, isolated child-process JSON IPC sandboxes,
+            and strictly reproducible simulation ticks.
+          </p>
+        </article>
+
+        <article>
+          <header><strong>04 &middot; Minimal Stack, High Craft</strong></header>
+          <p>
+            Choose the simplest stack that delivers real fidelity: plain semantic HTML with local
+            Pico.css, tokenized theme variables instead of hardcoded magic numbers, native browser
+            <code>&lt;dialog&gt;</code> and <code>popover</code> primitives, and self-hosted Docker tools.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <hr>
+
+    <section id="about">
+      <div class="grid">
+        <article>
+          <header><h2>About Team Navishka</h2></header>
+          <p class="prose">
+            <strong>Team Navishka</strong> operates across <code>teamnavishka.in</code> and
+            <code>teamnavishka.com</code> as the umbrella studio for software engineered by
+            <strong>Yamulapalli Nandu Navadeep</strong> (<code>@Nandu45321</code>), a BS-MS Physics
+            and Data Science student at IISER Thiruvananthapuram.
+          </p>
+          <p class="prose">
+            Work spans student-built campus infrastructure (<em>Dubbodu</em>), quantitative pattern
+            recognition and derivatives research, competitive programming arenas for CCIT, and
+            creative computational media.
+          </p>
+
+          <details name="studio-faq">
+            <summary>Why both teamnavishka.in and teamnavishka.com?</summary>
+            <p>
+              Both domains resolve to the same studio identity — serving Indian civic, market, and
+              campus releases (<code>.in</code>) alongside global open-source and research work
+              (<code>.com</code>).
+            </p>
+          </details>
+
+          <details name="studio-faq">
+            <summary>Dubbodu compliance &amp; privacy policy</summary>
+            <p>
+              Dubbodu is an unofficial student-led campus utility and is not affiliated with IISER
+              Thiruvananthapuram administration. Review its published
+              <a href="https://nandu45321.github.io/Dubbodu-privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy Policy &amp; Account Deletion</a>
+              documentation for full details.
+            </p>
+          </details>
+        </article>
+
+        <article id="contact">
+          <header><h2>Contact &amp; Links</h2></header>
+          <p class="prose">
+            For bug reports on Dubbodu, research collaborations, hackathon tooling, or general
+            engineering inquiries, reach out directly by email or inspect public repositories on GitHub.
+          </p>
+
+          <dl class="contact-list">
+            <dt>Direct Email</dt>
+            <dd><a href="mailto:teamnavishka@gmail.com">teamnavishka@gmail.com</a></dd>
+            <dt>GitHub</dt>
+            <dd><a href="https://github.com/Nandu45321" target="_blank" rel="noopener noreferrer">github.com/Nandu45321</a></dd>
+            <dt>X (Twitter)</dt>
+            <dd><a href="https://x.com/Nandu14316660" target="_blank" rel="noopener noreferrer">@Nandu14316660</a></dd>
+            <dt>Domains</dt>
+            <dd>teamnavishka.in &middot; teamnavishka.com</dd>
+          </dl>
+
+          <div class="hero-actions">
+            <a href="mailto:teamnavishka@gmail.com?subject=Hello%20Team%20Navishka" role="button">Email Team Navishka</a>
+            <button type="button" id="copy-email-btn" class="secondary outline">Copy Email</button>
+          </div>
+          <p id="copy-status" class="visually-hidden" aria-live="polite"></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container site-footer">
+    <span>Team Navishka &middot; teamnavishka.in &amp; teamnavishka.com &middot; Yamulapalli Nandu Navadeep</span>
+    <span>Plain HTML &amp; Local Pico.css &middot; <a href="#top">Back to top</a></span>
+  </footer>
+
+  <!-- Native Modal Dialogs for Architecture Deep-Dives -->
+  <dialog id="dialog-dubbodu" closedby="any" aria-labelledby="title-dubbodu">
+    <article>
+      <header>
+        <button type="button" class="close" aria-label="Close Dubbodu details" data-close-dialog></button>
+        <h1 id="title-dubbodu">Dubbodu — Campus Digital Twin</h1>
+      </header>
+      <p>
+        A Godot 4 cross-platform campus navigation and daily-utility companion deployed to Android
+        (Google Play Store, <code>com.nandu45321.dubbodu</code>) and iOS.
+      </p>
+      <dl class="spec-list">
+        <div>
+          <dt>CLIENT ENGINE</dt>
+          <dd>Godot 4 (GDScript) + Native Android/iOS Plugins</dd>
+        </div>
+        <div>
+          <dt>INDOOR MAPPING</dt>
+          <dd>Lossless Vector JSON Polygons (Zero Runtime Rasters)</dd>
+        </div>
+        <div>
+          <dt>PANORAMA STREAMING</dt>
+          <dd>3-Tier Versioned WebP Graph + Gyroscope Control</dd>
+        </div>
+        <div>
+          <dt>SYNC &amp; STORAGE</dt>
+          <dd>Cloudflare R2 + ETag Caching + Firebase Auth/FCM</dd>
+        </div>
+      </dl>
+      <ul>
+        <li><strong>Strict UI/Service Split:</strong> UI panels (<code>MessMenu</code>, <code>TimetableCard</code>, <code>BusTimings</code>, <code>LocationSheet</code>) remain pure view renderers subscribed to typed autoload services.</li>
+        <li><strong>Performance Optimization:</strong> Immutable versioned panorama URLs (<code>9_v2.webp</code>) bypass ETag polling by default, eliminating hundreds of redundant background requests.</li>
+        <li><strong>Release Engineering:</strong> Solved APK Signature Scheme v3 Play App Signing key rotation alignment across Google Cloud OAuth and Firebase Credential Manager.</li>
+      </ul>
+      <footer>
+        <form method="dialog">
+          <button type="submit" class="secondary" value="close" autofocus>Close</button>
+        </form>
+        <a href="https://github.com/Nandu45321/Dubbodu" role="button" target="_blank" rel="noopener noreferrer">View Repository</a>
+      </footer>
+    </article>
+  </dialog>
+
+  <dialog id="dialog-tooling" closedby="any" aria-labelledby="title-tooling">
+    <article>
+      <header>
+        <button type="button" class="close" aria-label="Close Spatial Tooling details" data-close-dialog></button>
+        <h1 id="title-tooling">Spatial Authoring &amp; Godot AES-256 Tooling</h1>
+      </header>
+      <p>
+        Companion infrastructure powering Dubbodu's spatial ingestion, map editing, CDN publishing,
+        and exported binary protection.
+      </p>
+      <dl class="spec-list">
+        <div>
+          <dt>VECTORIZER API</dt>
+          <dd>FastAPI + OpenCV Quad &amp; Wall Detection</dd>
+        </div>
+        <div>
+          <dt>WEB EDITOR</dt>
+          <dd>React 19, Vite, Pannellum 360&deg;, IndexedDB</dd>
+        </div>
+        <div>
+          <dt>PUBLISHING</dt>
+          <dd>Docker Compose + Atomic S3/R2 Sync</dd>
+        </div>
+        <div>
+          <dt>HARDENING</dt>
+          <dd>Python AES-256 + Magic Header + GDTokenizer Scrambler</dd>
+        </div>
+      </dl>
+      <ul>
+        <li><strong>Floor-Plan Ingestion:</strong> Raster floor-plan photos are treated strictly as authoring inputs — OpenCV detects wall quads and rooms for human verification in the browser editor.</li>
+        <li><strong>Panorama Orienter:</strong> Aligns yaw/pitch between adjacent 360&deg; captures and exports multi-tier WebP pyramids directly to Cloudflare R2.</li>
+        <li><strong>Godot Export Security:</strong> Automated C++ source patcher randomizing 32-byte encryption keys, custom PCK magic bytes, and tokenizer seeds before template compilation.</li>
+      </ul>
+      <footer>
+        <form method="dialog">
+          <button type="submit" class="secondary" value="close" autofocus>Close</button>
+        </form>
+        <a href="https://github.com/Nandu45321/dubbodu-panorama-processor" role="button" target="_blank" rel="noopener noreferrer">View Repository</a>
+      </footer>
+    </article>
+  </dialog>
+
+  <dialog id="dialog-stockcurve" closedby="any" aria-labelledby="title-stockcurve">
+    <article>
+      <header>
+        <button type="button" class="close" aria-label="Close StockCurve details" data-close-dialog></button>
+        <h1 id="title-stockcurve">StockCurve — Shazam for Stocks</h1>
+      </header>
+      <p>
+        Interactive sketch-based shape retrieval across NSE/BSE Nifty 500 equities. Designed with a
+        pluggable <code>BaseMatcher</code> architecture and live streaming stage diagnostics.
+      </p>
+      <dl class="spec-list">
+        <div>
+          <dt>DATABASE</dt>
+          <dd>Zero-SQL Memory-Mapped NumPy (<code>windows.npy</code>)</dd>
+        </div>
+        <div>
+          <dt>PIPELINE</dt>
+          <dd>Variance Filters &rarr; Smoothed L2 &rarr; FFT &amp; Blend</dd>
+        </div>
+        <div>
+          <dt>NEURAL OPTION</dt>
+          <dd>PyTorch Siamese Architecture + Scorer Modes</dd>
+        </div>
+        <div>
+          <dt>INTERFACE</dt>
+          <dd>HTML5 Canvas + Server-Sent Events + Pico.css</dd>
+        </div>
+      </dl>
+      <ul>
+        <li><strong>Decoupled Pipeline:</strong> Stages never reach back; each stage emits a live SSE progress event so users watch candidate sets narrow in real time.</li>
+        <li><strong>Sharpness-Adaptive Convergence:</strong> Blends time-domain Euclidean alignment with frequency-domain FFT magnitude similarity based on drawn curve sharpness.</li>
+      </ul>
+      <footer>
+        <form method="dialog">
+          <button type="submit" class="secondary" value="close" autofocus>Close</button>
+        </form>
+        <a href="https://github.com/Nandu45321/StockCurve" role="button" target="_blank" rel="noopener noreferrer">View Repository</a>
+      </footer>
+    </article>
+  </dialog>
+
+  <dialog id="dialog-trading" closedby="any" aria-labelledby="title-trading">
+    <article>
+      <header>
+        <button type="button" class="close" aria-label="Close NIFTY Options ML details" data-close-dialog></button>
+        <h1 id="title-trading">NIFTY Options ML Pipeline</h1>
+      </header>
+      <p>
+        End-to-end research pipeline ingesting 5-minute NIFTY OHLCV, India VIX, and live options
+        chains to model asymmetric options payoffs without lookahead bias.
+      </p>
+      <dl class="spec-list">
+        <div>
+          <dt>FEATURE SET</dt>
+          <dd>Momentum, Volatility, BS Greeks, PCR, IV Rank</dd>
+        </div>
+        <div>
+          <dt>LABELING</dt>
+          <dd>Triple-Barrier Across 3 Regimes</dd>
+        </div>
+        <div>
+          <dt>TRAINING</dt>
+          <dd>Walk-Forward XGBoost (20-Day Min Window)</dd>
+        </div>
+        <div>
+          <dt>BACKTESTER</dt>
+          <dd>Black-Scholes Repricing + NSE Costs &amp; Theta Bleed</dd>
+        </div>
+      </dl>
+      <ul>
+        <li><strong>Three Orthogonal Strategies:</strong> Directional (long ATM CE/PE), Theta Decay (short ATM strangle), and Volatility Arbitrage (straddle long/short).</li>
+        <li><strong>Realistic Friction Model:</strong> Accounts for flat &#8377;20 brokerage, STT, exchange fees, SEBI charges, stamp duty, 18% GST, 0.2% slippage, and per-candle theta bleed.</li>
+      </ul>
+      <footer>
+        <form method="dialog">
+          <button type="submit" class="secondary" value="close" autofocus>Close</button>
+        </form>
+      </footer>
+    </article>
+  </dialog>
+
+  <dialog id="dialog-codessey" closedby="any" aria-labelledby="title-codessey">
+    <article>
+      <header>
+        <button type="button" class="close" aria-label="Close Codessey Engines details" data-close-dialog></button>
+        <h1 id="title-codessey">Codessey Hackathon Engines (CCIT)</h1>
+      </header>
+      <p>
+        Two competitive simulation frameworks authored for Coding Club of IISER Thiruvananthapuram
+        to benchmark algorithmic planning and tactical heuristic agents.
+      </p>
+      <dl class="spec-list">
+        <div>
+          <dt>ROUND 1: PIPELINE</dt>
+          <dd>200&times;200 Discrete Grid &amp; Parametric Discs</dd>
+        </div>
+        <div>
+          <dt>SANDBOXING</dt>
+          <dd>Subprocess Isolation + Newline-Delimited JSON IPC</dd>
+        </div>
+        <div>
+          <dt>ROUND 3: ARENA</dt>
+          <dd>Two-Lane River Battlefield @ 60 FPS</dd>
+        </div>
+        <div>
+          <dt>AGENT FORMAT</dt>
+          <dd>Declarative <code>.md</code> Skill &amp; Weight Files</dd>
+        </div>
+      </dl>
+      <ul>
+        <li><strong>Exact Pipe Geometry:</strong> Sub-pixel sampling (&le; 0.5 units), radius-2 rasterized pipe discs, radius-3 joint exemptions, and multi-arm T-junction collisions.</li>
+        <li><strong>Fair Evaluation:</strong> Deterministic step-unit timing independent of host CPU speed, paired with automated LaTeX/PDF grading audits and live Pygame replay output.</li>
+      </ul>
+      <footer>
+        <form method="dialog">
+          <button type="submit" class="secondary" value="close" autofocus>Close</button>
+        </form>
+        <a href="https://github.com/Nandu45321/Game-level-1-CCIT" role="button" target="_blank" rel="noopener noreferrer">View Pipeline Repo</a>
+      </footer>
+    </article>
+  </dialog>
+
+  <dialog id="dialog-potato" closedby="any" aria-labelledby="title-potato">
+    <article>
+      <header>
+        <button type="button" class="close" aria-label="Close Potato? film details" data-close-dialog></button>
+        <h1 id="title-potato">Potato? (HUM312) — Programmatic Cinema</h1>
+      </header>
+      <p>
+        A 4-act, 323-second philosophical animated video essay running deterministically at 1920&times;1080
+        60 FPS inside the browser with zero external image, video, or audio assets.
+      </p>
+      <dl class="spec-list">
+        <div>
+          <dt>RENDER ENGINE</dt>
+          <dd>HTML5 Canvas 2D + Rough.js (80-Frame Boil)</dd>
+        </div>
+        <div>
+          <dt>PROCEDURAL AUDIO</dt>
+          <dd>Tone.js Real-Time Foley &amp; Drones</dd>
+        </div>
+        <div>
+          <dt>DIRECTOR SUITE</dt>
+          <dd>lil-gui Scrubber + Headless Smoke Harness</dd>
+        </div>
+        <div>
+          <dt>EXPORT</dt>
+          <dd>Native MediaRecorder 1080p60 WebM/MP4 + SRT</dd>
+        </div>
+      </dl>
+      <ul>
+        <li><strong>Zero-Asset Constraint:</strong> Sketchbook paper grain, cellulose fibers, morphing polygons, stick-figure poses, and captions are synthesized purely in code.</li>
+        <li><strong>Credits:</strong> Group HUM312 production — Yamulapalli Nandu Navadeep (Voice over &amp; Animation), Perisetty Deekshanth (Story), Somani Harshith (Story &amp; Animation).</li>
+      </ul>
+      <footer>
+        <form method="dialog">
+          <button type="submit" class="secondary" value="close" autofocus>Close</button>
+        </form>
+      </footer>
+    </article>
+  </dialog>
+</body>
+</html>

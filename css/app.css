@@ -1,0 +1,505 @@
+/*
+ * Team Navishka — Minimal layout and interaction layer over local Pico.css.
+ * Colors, surfaces, typography, forms, tables, and dialogs come from Pico CSS tokens.
+ */
+
+:root {
+  color-scheme: light dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Accessibility utility & skip link */
+.visually-hidden:where(:not(:focus-within, :active)),
+.site-header:not(.is-wide) #theme-toggle-label {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus {
+  position: fixed;
+  z-index: 1000;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--pico-border-radius);
+  background: var(--pico-primary-background);
+  color: var(--pico-primary-inverse);
+  text-decoration: none;
+}
+
+/* Typography refinement Pico doesn't prescribe */
+h1 {
+  font-size: clamp(2rem, 1.35rem + 2.2vw, 3.15rem);
+  text-wrap: balance;
+}
+
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+.prose {
+  max-inline-size: 65ch;
+  text-wrap: pretty;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-block-end: 0.65rem;
+  font-family: var(--pico-font-family-monospace);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pico-primary);
+}
+
+/* Site header & responsive popover navbar */
+.site-header {
+  padding-block: 0.65rem;
+  border-block-end: var(--pico-border-width) solid var(--pico-muted-border-color);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.header-inner > * {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--pico-h1-color);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.brand-link:hover {
+  color: var(--pico-primary);
+}
+
+.brand-domains {
+  color: var(--pico-muted-color);
+  font-family: var(--pico-font-family-monospace);
+  font-weight: 400;
+  font-size: 0.78rem;
+}
+
+@media (max-width: 640px) {
+  .brand-domains {
+    display: none;
+  }
+}
+
+.header-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.site-nav {
+  display: inline-flex;
+  align-items: center;
+}
+
+.menu-button {
+  anchor-name: --menu-button;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.9rem;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 2.4rem;
+  min-block-size: 2.4rem;
+  margin-bottom: 0;
+  padding: 0.4rem 0.65rem;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+}
+
+/* Theme icon visibility follows <meta name="color-scheme"> + OS preference */
+.theme-toggle .icon-sun {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .icon-moon {
+    display: none;
+  }
+  :root:not([data-theme="light"]) .theme-toggle .icon-sun {
+    display: inline-block;
+  }
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-sun {
+  display: inline-block;
+}
+
+.site-header:not(.is-wide) .site-menu:not(:is(:popover-open, .\:popover-open)) {
+  display: none;
+}
+
+.site-header:not(.is-wide) .site-menu:is(:popover-open, .\:popover-open) {
+  position: fixed;
+  inset: auto;
+  inset-block-start: 4.25rem;
+  inset-block-start: anchor(--menu-button bottom);
+  inset-inline-end: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.25rem;
+  inline-size: min(80dvw, 17rem);
+  max-block-size: calc(100dvh - 5.5rem);
+  margin: 0.45rem 0 0;
+  padding: 0.5rem;
+  overflow: auto;
+  border: var(--pico-border-width) solid var(--pico-dropdown-border-color);
+  border-radius: var(--pico-border-radius);
+  background: var(--pico-dropdown-background-color);
+  box-shadow: var(--pico-dropdown-box-shadow);
+}
+
+.site-header:not(.is-wide) .site-menu li {
+  display: block;
+  padding: 0;
+}
+
+.site-header:not(.is-wide) .site-menu a {
+  display: block;
+  margin: 0;
+  padding: 0.55rem 0.75rem;
+}
+
+.site-header.is-wide .menu-button {
+  display: none;
+}
+
+.site-header.is-wide .site-menu {
+  position: static;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  inline-size: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.site-header.is-wide .site-menu li {
+  padding: 0 var(--pico-nav-element-spacing-horizontal);
+}
+
+.site-header.is-wide .site-menu::backdrop {
+  display: none;
+}
+
+.site-header.is-measuring * {
+  transition: none !important;
+}
+
+/* Multi-row responsive card grid (Pico's .grid fits all children into 1 row) */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: calc(var(--pico-spacing) * 1.25);
+}
+
+.card-grid > article {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0;
+  border: var(--pico-border-width) solid var(--pico-muted-border-color);
+}
+
+.card-grid > article > footer {
+  margin-top: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card-grid > article {
+    transition: border-color var(--pico-transition), translate var(--pico-transition);
+  }
+  .card-grid > article:hover {
+    border-color: var(--pico-primary);
+    translate: 0 -2px;
+  }
+}
+
+/* Hero & compact metrics strip */
+.hero-section {
+  padding-block: clamp(1.5rem, 3vw, 3rem) 1rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-block: 1.5rem 2rem;
+}
+
+.hero-actions :is(button, [role="button"]) {
+  margin-bottom: 0;
+}
+
+.stat-tile {
+  margin-bottom: 0;
+  padding: 0.9rem 1.05rem;
+  border: var(--pico-border-width) solid var(--pico-muted-border-color);
+}
+
+.stat-label {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-size: 0.78rem;
+  font-family: var(--pico-font-family-monospace);
+  color: var(--pico-muted-color);
+}
+
+.stat-value {
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: var(--pico-h2-color);
+  overflow-wrap: normal;
+}
+
+/* Inline SVG architectural visual frame */
+.project-visual {
+  aspect-ratio: 16 / 9;
+  inline-size: 100%;
+  margin-bottom: 1rem;
+  padding: 0.5rem;
+  border: var(--pico-border-width) solid var(--pico-muted-border-color);
+  border-radius: var(--pico-border-radius);
+  background: var(--pico-code-background-color);
+  display: grid;
+  place-items: center;
+}
+
+.project-visual svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+/* Card header layout & compact stack tags */
+.card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.card-head h3 {
+  margin-bottom: 0;
+  font-size: 1.15rem;
+}
+
+.domain-code {
+  font-family: var(--pico-font-family-monospace);
+  font-size: 0.75rem;
+  color: var(--pico-primary);
+  white-space: nowrap;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  flex-wrap: balance;
+  gap: 0.4rem;
+  margin: 0 0 0.85rem;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  list-style: none;
+  margin: 0;
+  padding: 0.15rem 0.5rem;
+  border: var(--pico-border-width) solid var(--pico-muted-border-color);
+  border-radius: var(--pico-border-radius);
+  background: var(--pico-code-background-color);
+  color: var(--pico-muted-color);
+  font-family: var(--pico-font-family-monospace);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.card-actions button,
+.card-actions [role="button"] {
+  margin-bottom: 0;
+  padding: 0.45rem 0.8rem;
+  font-size: 0.88rem;
+}
+
+/* Catalog search & category filter pills */
+.catalog-toolbar {
+  display: grid;
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  flex-wrap: balance;
+  gap: 0.45rem;
+}
+
+.filter-bar button {
+  margin-bottom: 0;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.875rem;
+}
+
+.filter-bar button.outline[aria-pressed="true"],
+.filter-bar button.outline[aria-pressed="true"]:is(:hover, :active, :focus) {
+  --pico-background-color: var(--pico-primary-background);
+  --pico-border-color: var(--pico-primary-border);
+  --pico-color: var(--pico-primary-inverse);
+}
+
+@media (forced-colors: active) {
+  .filter-bar button.outline[aria-pressed="true"] {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    border-color: Highlight;
+    color: HighlightText;
+  }
+}
+
+#catalog table caption {
+  text-align: start;
+  color: var(--pico-muted-color);
+  font-size: 0.85rem;
+  margin-bottom: 0.5rem;
+}
+
+#catalog table td:nth-child(2),
+#catalog table td:last-child {
+  white-space: nowrap;
+}
+
+#catalog table td code {
+  padding: 0.18rem 0.45rem;
+  margin-block: 0.125rem;
+  font-size: 0.78em;
+}
+
+/* Prevent scroll chaining behind modal dialogs */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+dialog article > header h1 {
+  font-size: 1.45rem;
+  margin-bottom: 0;
+}
+
+.spec-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0.75rem 1.25rem;
+  margin: 1rem 0;
+}
+
+.spec-list dt {
+  font-family: var(--pico-font-family-monospace);
+  font-size: 0.75rem;
+  color: var(--pico-muted-color);
+}
+
+.spec-list dd {
+  margin: 0.1rem 0 0;
+  font-weight: 600;
+}
+
+#about .grid > article {
+  margin-bottom: 0;
+  border: var(--pico-border-width) solid var(--pico-muted-border-color);
+}
+
+#contact .hero-actions {
+  margin-block: 1.25rem 0;
+}
+
+.contact-list {
+  margin: 1rem 0 0;
+}
+
+.contact-list dt {
+  font-family: var(--pico-font-family-monospace);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--pico-muted-color);
+}
+
+.contact-list dd {
+  margin: 0.1rem 0 0.75rem;
+}
+
+.site-footer {
+  border-block-start: var(--pico-border-width) solid var(--pico-muted-border-color);
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  color: var(--pico-muted-color);
+  font-size: 0.88rem;
+}
